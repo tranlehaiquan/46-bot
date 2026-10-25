@@ -118,7 +118,7 @@ Dưới đây là bảng tổng hợp các công cụ (tools) được tích h�
 - **Âm lịch Việt Nam:** Thuật toán thiên văn Hồ Ngọc Đức (GMT+7), hỗ trợ tính toán tháng nhuận và năm nhuận.
 - **Thời tiết:** wttr.in JSON API (nhanh, miễn phí, hỗ trợ toàn cầu).
 - **Lưu trữ hình ảnh:** Zipline API integration.
-- **Triển khai (Deployment):** Docker Multi-stage build (Node 24-slim), Docker Compose, hỗ trợ Dokploy, VPS hoặc Kubernetes.
+- **Triển khai (Deployment):** Docker Multi-stage build (Node 24.22.1-slim), Docker Compose, hỗ trợ Dokploy, VPS hoặc Kubernetes.
 
 ---
 
@@ -352,7 +352,7 @@ Tạo file `.env` dựa trên `.env.example` với các thông số cấu hình 
 Nếu bạn muốn chạy thử nghiệm trên máy tính cá nhân (macOS, Linux, Windows WSL):
 
 #### 1. Yêu cầu môi trường
-- **Node.js:** phiên bản `>= 24.0.0`
+- **Node.js:** phiên bản `>= 24.22.1`
 - **pnpm:** phiên bản `>= 12.0.0` (Cài đặt: `npm install -g pnpm@12.14.0`)
 
 #### 2. Cài đặt mã nguồn & dependencies
@@ -623,7 +623,7 @@ Dự án sử dụng **GitHub Actions** để tự động hóa toàn diện quy
 ### 1. Continuous Integration (`.github/workflows/ci.yml`)
 - **Kích hoạt:** Khi có commit push hoặc tạo `Pull Request` vào nhánh `main`.
 - **Nội dung kiểm tra:**
-  - Thiết lập môi trường Node.js 24 và pnpm 12 kèm cache pnpm store tự động.
+  - Thiết lập môi trường Node.js 24 (24.22.1) và pnpm 12 kèm cache pnpm store tự động.
   - Cài đặt dependencies với `pnpm install --frozen-lockfile`.
   - Kiểm tra kiểu dữ liệu toàn bộ monorepo: `pnpm typecheck`.
   - Chạy toàn bộ test suites: `pnpm test`.
