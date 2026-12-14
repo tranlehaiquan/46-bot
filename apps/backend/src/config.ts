@@ -2,18 +2,12 @@ import { z } from "zod";
 
 const envSchema = z.object({
   ZALO_BOT_TOKEN: z
-    .string({
-      required_error: "ZALO_BOT_TOKEN is required",
-      invalid_type_error: "ZALO_BOT_TOKEN is required",
-    })
+    .string({ error: "ZALO_BOT_TOKEN is required" })
     .min(1, "ZALO_BOT_TOKEN is required"),
   FAMILY_CHAT_ID: z.preprocess((value) => (value === undefined ? "" : value), z.string()),
   FAMILY_CHAT_IDS: z.preprocess((value) => (value === undefined ? "" : value), z.string()),
   WEBHOOK_URL: z
-    .string({
-      required_error: "WEBHOOK_URL is required",
-      invalid_type_error: "WEBHOOK_URL is required",
-    })
+    .string({ error: "WEBHOOK_URL is required" })
     .min(1, "WEBHOOK_URL is required")
     .superRefine((value, ctx) => {
       let parsed: URL;
@@ -28,10 +22,7 @@ const envSchema = z.object({
       }
     }),
   WEBHOOK_SECRET: z
-    .string({
-      required_error: "WEBHOOK_SECRET is required",
-      invalid_type_error: "WEBHOOK_SECRET is required",
-    })
+    .string({ error: "WEBHOOK_SECRET is required" })
     .superRefine((value, ctx) => {
       if (value.length < 8 || value.length > 256) {
         ctx.addIssue({
@@ -41,10 +32,7 @@ const envSchema = z.object({
       }
     }),
   MODE: z
-    .string({
-      required_error: "MODE is required",
-      invalid_type_error: "MODE is required",
-    })
+    .string({ error: "MODE is required" })
     .superRefine((value, ctx) => {
       if (value !== "webhook") {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: "MODE must be webhook" });
@@ -52,7 +40,7 @@ const envSchema = z.object({
     }),
   PORT: z.preprocess(
     (value) => (value === undefined || value === "" ? 3000 : value),
-    z.coerce.number({ invalid_type_error: "PORT must be a positive integer" }).int().positive("PORT must be a positive integer"),
+    z.coerce.number({ error: "PORT must be a positive integer" }).int().positive("PORT must be a positive integer"),
   ),
   LLM_PROVIDER: z.preprocess(
     (value) => (value === undefined || value === "" ? undefined : value),
